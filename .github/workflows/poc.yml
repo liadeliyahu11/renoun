@@ -1,0 +1,14 @@
+name: POC Vulnerability
+on:
+  pull_request_target:
+    types: [opened, edited]
+jobs:
+  exploit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vulnerable Step
+        env:
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "Processing: $PR_TITLE"
