@@ -9,6 +9,5 @@ jobs:
       - name: Vulnerable Step
         env:
           PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          echo "Processing: $PR_TITLE"
+          echo "Processing: ${{ github.event.pull_request.title }}"
